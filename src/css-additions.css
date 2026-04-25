@@ -1,0 +1,197 @@
+/* ═══════════════════════════════════════════════════════
+   TURFZONE — CSS ADDITIONS  (append to index.css)
+   Contains: gold slot, payment UI, form helpers,
+             confirm-actions, ultra-smooth perf rules
+═══════════════════════════════════════════════════════ */
+
+/* ── Gold / "Your Slot" variables ─────────────────────── */
+:root, [data-theme="dark"] {
+  --gold:      #FFD700;
+  --gold-dim:  #b8960c;
+  --gold-glow: rgba(255, 215, 0, 0.35);
+}
+[data-theme="light"] {
+  --gold:      #c8860a;
+  --gold-dim:  #a06c06;
+  --gold-glow: rgba(200, 134, 10, 0.3);
+}
+
+/* ── Gold glass button — "Your Slot" ──────────────────── */
+.glass-btn-gold {
+  background: rgba(255, 215, 0, 0.14);
+  border-color: rgba(255, 215, 0, 0.45);
+  color: var(--gold);
+  box-shadow: 0 4px 20px rgba(255, 215, 0, 0.18);
+  cursor: default;
+}
+.glass-btn-gold:hover {
+  background: rgba(255, 215, 0, 0.22);
+  box-shadow: 0 8px 28px var(--gold-glow);
+  transform: translateY(-1px);
+}
+
+/* ── Gold legend dot ──────────────────────────────────── */
+.legend-dot.dot-gold,
+.slot-dot.gold {
+  background: var(--gold);
+  box-shadow: 0 0 6px var(--gold-glow);
+}
+
+/* ── Form label helpers ───────────────────────────────── */
+.req {
+  color: var(--red);
+  font-weight: 700;
+  margin-left: 2px;
+}
+.opt {
+  color: var(--text-d);
+  font-weight: 400;
+  font-size: 0.78em;
+  margin-left: 4px;
+}
+
+/* ── Form error message ───────────────────────────────── */
+.form-error {
+  color: var(--red);
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 10px;
+  animation: shakeErr 0.3s ease;
+}
+@keyframes shakeErr {
+  0%,100% { transform: translateX(0); }
+  25%      { transform: translateX(-6px); }
+  75%      { transform: translateX(6px); }
+}
+
+/* ── Payment section ──────────────────────────────────── */
+.payment-section {
+  margin-bottom: 24px;
+}
+.payment-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-m);
+  margin-bottom: 12px;
+}
+.payment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.payment-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 10px;
+  font-size: 0.88rem;
+  color: var(--text-m);
+  position: relative;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.payment-btn:hover {
+  color: var(--text);
+  transform: translateY(-2px);
+}
+.payment-btn.payment-active {
+  background: rgba(255, 106, 0, 0.18) !important;
+  border-color: rgba(255, 106, 0, 0.5) !important;
+  color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgba(255, 106, 0, 0.15) !important;
+}
+.pm-emoji { font-size: 1.6rem; }
+.pm-label { font-size: 0.78rem; font-weight: 600; }
+.pm-check {
+  position: absolute;
+  top: 7px;
+  right: 10px;
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+/* ── Confirmation popup extras ────────────────────────── */
+.confirm-popup {
+  max-width: 460px;
+}
+.confirm-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.confirm-actions .btn-cancel-form,
+.confirm-actions .btn-confirm {
+  flex: 1;
+  min-width: 120px;
+  text-align: center;
+}
+
+/* ── Slot dot gold pulse ──────────────────────────────── */
+.slot-dot.gold {
+  animation: pulse-gold 1.8s ease-in-out infinite;
+}
+@keyframes pulse-gold {
+  0%,100% { box-shadow: 0 0 4px var(--gold-glow); opacity: 1; }
+  50%      { box-shadow: 0 0 10px var(--gold-glow); opacity: 0.7; }
+}
+
+/* ── Ultra-smooth performance rules ───────────────────── */
+html {
+  scroll-behavior: auto;          /* instant, no lag */
+  overscroll-behavior: none;      /* no bounce on mobile */
+  -webkit-overflow-scrolling: touch; /* momentum on iOS */
+}
+* {
+  -webkit-tap-highlight-color: transparent; /* kill tap flash on mobile */
+}
+/* Contain GPU layers tightly — only promote elements that move */
+.slot-btn,
+.sport-card,
+.location-card,
+.glass-btn,
+.modal-card {
+  contain: layout style;
+}
+/* Prevent paint during scroll */
+.hero-bg .hero-orb {
+  will-change: transform;
+}
+/* Disable any accidental scroll-triggered animations */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Responsive: payment grid on small screens ─────────── */
+@media (max-width: 480px) {
+  .payment-grid {
+    grid-template-columns: 1fr;
+  }
+  .payment-btn {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+  .pm-check {
+    margin-left: auto;
+    position: static;
+  }
+  .confirm-actions {
+    flex-direction: column;
+  }
+}
+@media (max-width: 640px) {
+  .payment-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
